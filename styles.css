@@ -386,7 +386,8 @@ a { color: var(--army); }
 
 
 /* ── 하단 탭바 (index.html 공용) ── */
-body { padding-bottom: 64px; }
+body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+.footer { margin-bottom: 64px; scroll-snap-align: none; }
 
 .bottom-nav {
   position: fixed;
@@ -394,7 +395,7 @@ body { padding-bottom: 64px; }
   height: 64px;
   background: #1d1b2e;
   display: flex;
-  z-index: 900;
+  z-index: 9999;
   border-top: 1px solid rgba(255,255,255,0.08);
   box-shadow: 0 -4px 20px rgba(0,0,0,0.25);
 }

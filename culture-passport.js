@@ -33,24 +33,27 @@ function persistAll() {
   localStorage.setItem("cp_all_entries", JSON.stringify(entries));
 }
 
+function postToSheets(payload) {
+  if (!APPS_SCRIPT_URL) return;
+  fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify(payload),
+  }).catch(() => {});
+}
+
 function saveEntry(entry) {
   entries.push(entry);
   persistAll();
-  if (APPS_SCRIPT_URL) {
-    fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify(entry) }).catch(() => {});
-  }
+  postToSheets(entry);
 }
 
 function deleteEntry(id) {
   entries = entries.filter(e => e.id !== id);
   persistAll();
   render();
-  if (APPS_SCRIPT_URL) {
-    fetch(APPS_SCRIPT_URL, {
-      method: "POST",
-      body: JSON.stringify({ _action: "delete", id }),
-    }).catch(() => {});
-  }
+  postToSheets({ _action: "delete", id });
 }
 
 function updateEntry(id, updated) {
@@ -61,12 +64,7 @@ function updateEntry(id, updated) {
   entries[idx] = { ...entries[idx], ...updated };
   persistAll();
   render();
-  if (APPS_SCRIPT_URL) {
-    fetch(APPS_SCRIPT_URL, {
-      method: "POST",
-      body: JSON.stringify({ _action: "update", ...entries[idx] }),
-    }).catch(() => {});
-  }
+  postToSheets({ _action: "update", ...entries[idx] });
 }
 
 function fetchFromSheets() {
