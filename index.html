@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6b4fbb" />
+  <title>Busan Foodie · 부산 가성비 맛집 — Welcome 💜</title>
+  <meta name="description" content="Budget-friendly, delicious restaurants in Busan for our friends from abroad. 외국인 친구들을 위한 부산 가성비 맛집 안내." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Busan Foodie" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="lang-en theme-army">
+
+  <!-- ===== Theme switch (top-left): 💜 ARMY / 💙 Busan ===== -->
+  <div class="theme-switch" role="group" aria-label="Theme / 테마">
+    <button type="button" class="theme-switch__btn" data-theme="army" title="ARMY / BTS" aria-label="ARMY theme">💜</button>
+    <button type="button" class="theme-switch__btn" data-theme="busan" title="Busan / 부산" aria-label="Busan theme">💙</button>
+  </div>
+
+  <!-- ===== Language switch (top-right) ===== -->
+  <div class="lang-switch" role="group" aria-label="Language / 언어">
+    <button type="button" class="lang-switch__btn" data-lang="en">EN</button>
+    <button type="button" class="lang-switch__btn" data-lang="ko">한국어</button>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+
+    <!-- Gwangalli scene — shown only in 💙 Busan theme. Inline SVG = works offline. -->
+    <svg class="hero__scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bf-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3fa9e6"/><stop offset="1" stop-color="#d3f0ff"/>
+        </linearGradient>
+        <linearGradient id="bf-sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2b9ec6"/><stop offset="1" stop-color="#0d5f86"/>
+        </linearGradient>
+        <linearGradient id="bf-scrim" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#073055" stop-opacity="0.08"/>
+          <stop offset="0.55" stop-color="#073055" stop-opacity="0.30"/>
+          <stop offset="1" stop-color="#052038" stop-opacity="0.18"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="1200" height="440" fill="url(#bf-sky)"/>
+      <circle cx="980" cy="120" r="52" fill="#fff4cf" opacity="0.9"/>
+      <path d="M150 110 q12 -12 24 0 q12 -12 24 0" stroke="#fff" stroke-width="3" fill="none" opacity="0.8"/>
+      <path d="M250 150 q9 -9 18 0 q9 -9 18 0" stroke="#fff" stroke-width="2.5" fill="none" opacity="0.7"/>
+      <g fill="#7fb9d6" opacity="0.7">
+        <rect x="892" y="300" width="26" height="130"/><rect x="922" y="270" width="30" height="160"/>
+        <rect x="956" y="320" width="22" height="110"/><rect x="982" y="250" width="34" height="180"/>
+        <rect x="1020" y="305" width="24" height="125"/><rect x="1048" y="285" width="30" height="145"/>
+        <rect x="1082" y="330" width="22" height="100"/>
+      </g>
+      <rect x="0" y="430" width="1200" height="370" fill="url(#bf-sea)"/>
+      <g stroke="#bfeaff" stroke-width="2" opacity="0.35" fill="none">
+        <path d="M60 500 q40 -10 80 0 t80 0 t80 0"/><path d="M520 560 q40 -10 80 0 t80 0 t80 0"/>
+        <path d="M120 620 q40 -10 80 0 t80 0 t80 0"/><path d="M760 470 q40 -10 80 0 t80 0"/>
+      </g>
+      <g stroke="#15486a" fill="#15486a">
+        <rect x="70" y="426" width="1060" height="7"/>
+        <rect x="354" y="246" width="13" height="184"/><rect x="833" y="246" width="13" height="184"/>
+        <rect x="350" y="276" width="21" height="9"/><rect x="829" y="276" width="21" height="9"/>
+        <path d="M70 428 Q220 300 360 250 Q600 360 840 250 Q980 300 1130 428" fill="none" stroke="#15486a" stroke-width="4"/>
+        <g stroke="#15486a" stroke-width="2">
+          <line x1="150" y1="369" x2="150" y2="426"/><line x1="220" y1="320" x2="220" y2="426"/>
+          <line x1="290" y1="281" x2="290" y2="426"/><line x1="480" y1="292" x2="480" y2="426"/>
+          <line x1="600" y1="306" x2="600" y2="426"/><line x1="720" y1="292" x2="720" y2="426"/>
+          <line x1="910" y1="281" x2="910" y2="426"/><line x1="980" y1="320" x2="980" y2="426"/>
+          <line x1="1050" y1="369" x2="1050" y2="426"/>
+        </g>
+      </g>
+      <path d="M0 742 Q300 712 620 728 T1200 716 L1200 800 L0 800 Z" fill="#f6e7c4"/>
+      <path d="M0 742 Q300 712 620 728 T1200 716" fill="none" stroke="#e9d3a4" stroke-width="3" opacity="0.7"/>
+      <rect x="0" y="0" width="1200" height="800" fill="url(#bf-scrim)"/>
+    </svg>
+
+    <!-- floating hearts (ARMY theme only) -->
+    <div class="hero__floats t-army" aria-hidden="true">
+      <span class="float float--1">💜</span>
+      <span class="float float--2">💜</span>
+      <span class="float float--3">💜</span>
+    </div>
+
+    <div class="hero__inner">
+      <div class="hero__badge">
+        <span class="t-army">💜 <span class="en">Welcome, ARMY &amp; Friends</span><span class="ko">ARMY와 친구들, 환영해요</span></span>
+        <span class="t-busan">💙 <span class="en">Welcome to Busan</span><span class="ko">부산에 오신 걸 환영해요</span></span>
+      </div>
+      <h1 class="hero__title">
+        <span class="en">Welcome to <span class="hl hl--light">Busan</span>!</span>
+        <span class="ko"><span class="hl hl--light">부산</span>에 오신 것을<br>환영합니다</span>
+      </h1>
+      <p class="hero__sub">
+        <span class="en">Hello! Where are you visiting from? We're so happy you're here. 😊</span>
+        <span class="ko">반갑습니다! 어느 나라에서 오셨어요? 만나서 정말 반가워요. 😊</span>
+      </p>
+      <a class="btn btn--primary" href="#restaurants">
+        <span class="en">See budget eats &nbsp;→</span>
+        <span class="ko">가성비 맛집 보기 &nbsp;→</span>
+      </a>
+    </div>
+    <a class="hero__scroll" href="#hello" aria-label="Scroll down">↓</a>
+  </header>
+
+  <main>
+
+    <!-- ===== SECTION 2 · ICEBREAKER (서론) ===== -->
+    <section class="section section--intro" id="hello">
+      <span class="blob blob--tl" aria-hidden="true"></span>
+      <div class="container">
+        <header class="head">
+          <span class="head__no" aria-hidden="true">01</span>
+          <div class="head__text">
+            <p class="kicker"><span class="en">Nice to meet you</span><span class="ko">만나서 반가워요</span></p>
+            <h2 class="section__title">
+              <span class="t-army">
+                <span class="en">We <span class="hl">love BTS</span> too 💜</span>
+                <span class="ko">저희도 <span class="hl">BTS를 사랑</span>해요 💜</span>
+              </span>
+              <span class="t-busan">
+                <span class="en">So glad you're <span class="hl">here</span> 🌊</span>
+                <span class="ko"><span class="hl">부산</span>에 오셔서 반가워요 🌊</span>
+              </span>
+            </h2>
+          </div>
+        </header>
+
+        <div class="cards cards--3">
+          <!-- Card 1 -->
+          <div class="card t-army">
+            <div class="card__emoji">🎤</div>
+            <h3><span class="en">Are you an ARMY?</span><span class="ko">BTS 팬이세요?</span></h3>
+            <p><span class="en">Who is your bias? Mine is <b>Jin</b> — maybe we share the same one!</span>
+               <span class="ko">누구를 제일 좋아하세요? 저는 <b>진(Jin)</b>을 제일 좋아해요. 어쩌면 같은 멤버일지도요!</span></p>
+          </div>
+          <div class="card t-busan">
+            <div class="card__emoji">🌅</div>
+            <h3><span class="en">First time in Busan?</span><span class="ko">부산은 처음이세요?</span></h3>
+            <p><span class="en">Welcome! We hope you fall in love with our sunny seaside city.</span>
+               <span class="ko">환영해요! 햇살 가득한 바닷가 도시 부산과 사랑에 빠지셨으면 좋겠어요.</span></p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="card t-army">
+            <div class="card__emoji">🎫</div>
+            <h3><span class="en">The concert (Jun 12–13)</span><span class="ko">콘서트 (6/12–13)</span></h3>
+            <p><span class="en">Did you make it to the show? I wanted to go so badly, but tickets sold out fast!</span>
+               <span class="ko">최근 콘서트 다녀오셨어요? 저도 가고 싶었는데 인기가 너무 많아서 표를 못 구했어요.</span></p>
+          </div>
+          <div class="card t-busan">
+            <div class="card__emoji">🏖️</div>
+            <h3><span class="en">Sea, city &amp; alleys</span><span class="ko">바다·도시·골목</span></h3>
+            <p><span class="en">Haeundae, Gwangalli, Gamcheon Village… which spots have you seen so far?</span>
+               <span class="ko">해운대, 광안리, 감천문화마을… 지금까지 어디어디 가보셨어요?</span></p>
+          </div>
+
+          <!-- Card 3 (shared) -->
+          <div class="card">
+            <div class="card__emoji">🧳</div>
+            <h3><span class="en">Tourist or student?</span><span class="ko">관광객 / 유학생?</span></h3>
+            <p><span class="en">Are you here traveling, or studying in Korea?</span>
+               <span class="ko">관광하러 오셨어요, 아니면 한국에서 유학 중이세요?</span></p>
+          </div>
+        </div>
+
+        <div class="chat-flow">
+          <p class="chat-flow__label"><span class="en">Tell us about your trip</span><span class="ko">여행 이야기를 들려주세요</span></p>
+          <ul class="bubbles">
+            <li><span class="en">Which spots in Busan have you visited?</span><span class="ko">부산 관광지는 어디를 다녀오셨어요?</span></li>
+            <li><span class="en">Have you been to other cities in Korea too?</span><span class="ko">부산 말고 다른 지역도 가보셨어요?</span></li>
+            <li><span class="en">How did that city feel different from Busan?</span><span class="ko">그 도시와 부산은 어떻게 다르게 느끼셨나요?</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 3 · THE HONEST PART (도입, 어두운 면) ===== -->
+    <section class="section section--problem">
+      <span class="head__no head__no--ghost" aria-hidden="true">02</span>
+      <div class="container container--narrow">
+        <p class="kicker kicker--light"><span class="en">An honest word</span><span class="ko">솔직한 이야기</span></p>
+        <h2 class="section__title section__title--light">
+          <span class="en">We heard about<br>the prices…</span>
+          <span class="ko">바가지 소식을<br>들었어요…</span>
+        </h2>
+        <p class="problem__text">
+          <span class="en">With so many visitors in town, we heard some places charged unfair, inflated prices. Did you try food in Busan yet? How were the prices?</span>
+          <span class="ko">이번에 외국인이 많이 와서, 일부 가게들이 바가지를 씌웠다는 소식을 들었어요. 부산에서 음식 드셔보셨어요? 가격대는 어땠나요?</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 4 · HOPE + RESTAURANTS (추천) ===== -->
+    <section class="section section--restaurants" id="restaurants">
+      <span class="blob blob--br" aria-hidden="true"></span>
+      <div class="container">
+        <div class="hope">
+          <div class="hope__emoji" aria-hidden="true">💜</div>
+          <p class="hope__text">
+            <span class="en">That made us sad. So we gathered <b>cheap, genuinely delicious</b> local spots — the ones we'd take our own friends to.</span>
+            <span class="ko">그 소식을 듣고 마음이 아팠어요. 그래서 <b>저렴하고 진짜 맛있는</b> 동네 맛집들을 모았어요. 친구를 데려가고 싶은 그런 곳들이요.</span>
+          </p>
+        </div>
+
+        <header class="head">
+          <span class="head__no" aria-hidden="true">03</span>
+          <div class="head__text">
+            <p class="kicker"><span class="en">Our picks</span><span class="ko">엄선한 맛집</span></p>
+            <h2 class="section__title">
+              <span class="en"><span class="hl">Budget eats</span> in Busan 🍜</span>
+              <span class="ko">부산 <span class="hl">가성비 맛집</span> 🍜</span>
+            </h2>
+            <p class="section__lead">
+              <span class="en">Scan a QR code with your phone camera to open the map &amp; menu. No app needed.</span>
+              <span class="ko">휴대폰 카메라로 QR을 스캔하면 위치와 메뉴가 열려요. 앱 설치 필요 없어요.</span>
+            </p>
+          </div>
+        </header>
+
+        <div id="restaurant-list" class="cards cards--restaurants">
+          <!-- Cards rendered from restaurants.js — easy to update later -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 5 · CLOSING (마무리) ===== -->
+    <section class="section section--closing">
+      <span class="head__no head__no--ghost" aria-hidden="true">04</span>
+      <div class="container container--narrow">
+        <div class="card__emoji card__emoji--big">🌊</div>
+        <h2 class="section__title">
+          <span class="en">Come back to<br>Busan soon!</span>
+          <span class="ko">다음에 또 부산에<br>놀러 오세요!</span>
+        </h2>
+        <p class="section__lead section__lead--center">
+          <span class="en">Planning another trip? Save this page and try these spots next time. It was so lovely meeting you today. 💜</span>
+          <span class="ko">다음에 또 부산에 올 계획이 있나요? 이 페이지를 저장해 두었다가 그때 꼭 드셔보세요. 오늘 만나서 정말 즐거웠어요. 💜</span>
+        </p>
+        <p class="closing__sign">
+          <span class="en">Safe travels &amp; enjoy the borahae 💜</span>
+          <span class="ko">즐거운 여행 되세요, 보라해 💜</span>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== 하단 탭 네비게이션 ===== -->
+  <nav class="bottom-nav" aria-label="탭 메뉴">
+    <a class="bottom-nav__btn active" href="index.html">
+      <span class="bottom-nav__icon">🍜</span>
+      <span class="bottom-nav__label"><span class="en">Busan Eats</span><span class="ko">부산 맛집</span></span>
+    </a>
+    <a class="bottom-nav__btn" href="culture-passport.html">
+      <span class="bottom-nav__icon">🌍</span>
+      <span class="bottom-nav__label"><span class="en">Culture Passport</span><span class="ko">컬처 패스포트</span></span>
+    </a>
+  </nav>
+
+  <footer class="footer">
+    <p><span class="en">Made with love by Busan locals · A small street-promo project</span>
+       <span class="ko">부산 사람들이 마음을 담아 만들었어요 · 길거리 홍보 프로젝트</span></p>
+    <p class="footer__hint" aria-hidden="true">💜 Borahae · 보라해 💜</p>
+  </footer>
+
+  <script src="restaurants.js"></script>
+  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function (e) {
+          console.warn("SW registration failed:", e);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

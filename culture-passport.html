@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Culture Passport 🌍</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="culture-passport.css" />
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <span class="header-logo">🌍</span>
+      <div>
+        <h1>Culture Passport</h1>
+        <p>세계와 문화를 교류하는 서포터즈</p>
+      </div>
+    </div>
+    <div class="header-stats">
+      <span id="countryCount">0</span>
+      <small>인터뷰</small>
+    </div>
+  </div>
+</header>
+
+<!-- ── TAB NAV ── -->
+<nav class="tab-nav">
+  <button class="tab-btn active" data-tab="passport">📕 여권 뷰</button>
+  <button class="tab-btn" data-tab="map">🗺️ 지도 뷰</button>
+  <button class="btn-add-entry" id="openFormBtn">+ 새 인터뷰 등록</button>
+</nav>
+
+<!-- ── PASSPORT VIEW ── -->
+<section id="tab-passport" class="tab-content active">
+  <div class="passport-book">
+    <div class="passport-cover">
+      <div class="passport-cover-inner">
+        <div class="passport-emblem">🌏</div>
+        <h2>CULTURE PASSPORT</h2>
+        <p>문화 교류 서포터즈</p>
+        <div class="passport-line"></div>
+        <p class="passport-sub">World Cultural Exchange Program</p>
+      </div>
+    </div>
+    <div class="passport-pages">
+      <div class="passport-page-header">
+        <h3>방문한 나라들</h3>
+        <p id="stampCount">0 인터뷰</p>
+      </div>
+      <div class="stamps-grid" id="stampsGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MAP VIEW ── -->
+<section id="tab-map" class="tab-content">
+  <div class="map-container">
+    <div id="worldMap"></div>
+  </div>
+</section>
+
+<!-- ── INTERVIEW FORM MODAL ── -->
+<div class="modal-overlay" id="formModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span>🎤</span>
+        <div>
+          <h2>새 인터뷰 등록</h2>
+          <p>외국인 친구에게 물어봤나요?</p>
+        </div>
+      </div>
+      <button class="modal-close" id="closeFormBtn">✕</button>
+    </div>
+
+    <form id="interviewForm" class="interview-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>친구 이름 (선택)</label>
+          <input type="text" name="name" placeholder="예: Maria, Ahmed..." autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label>만난 날짜</label>
+          <input type="date" name="metDate" id="metDate" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>어느 나라에서 왔나요? <span class="required">*</span></label>
+          <input type="text" name="country" id="countryInput"
+            placeholder="예: 일본, 미국, France..." required
+            autocomplete="off" list="countryDatalist" />
+          <datalist id="countryDatalist"></datalist>
+          <div class="auto-info" id="autoInfo" style="display:none">
+            <span id="autoFlag"></span>
+            <span id="autoCode"></span>
+            <span style="color:#27ae60;font-size:.78rem">✓ 자동 인식됨</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section-title">💬 인터뷰 내용</div>
+
+      <div class="form-group">
+        <label>🗣 사용하는 언어는?</label>
+        <div class="question-en">"What language do you speak?"</div>
+        <input type="text" name="language" placeholder="예: Japanese, English..." />
+      </div>
+
+      <div class="form-group">
+        <label>📍 사는 지역은?</label>
+        <div class="question-en">"Where do you live? Which city or region?"</div>
+        <input type="text" name="region" placeholder="예: Tokyo, Paris..." />
+      </div>
+
+      <div class="form-group">
+        <label>🍚 주로 먹는 음식(주식)은?</label>
+        <div class="question-en">"What is the staple food in your country? What do you eat every day?"</div>
+        <input type="text" name="food" placeholder="예: 쌀, 빵, 감자..." />
+      </div>
+
+      <div class="form-group">
+        <label>👋 인삿말은?</label>
+        <div class="question-en">"How do you greet people in your language? Can you show me?"</div>
+        <input type="text" name="greeting" placeholder="예: Bonjour!, こんにちは..." />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>⛪ 나라의 주요 종교는?</label>
+          <div class="question-en">"What is the main religion in your country?"</div>
+          <input type="text" name="countryReligion" placeholder="예: 기독교, 이슬람..." />
+        </div>
+        <div class="form-group">
+          <label>🙏 본인의 종교는?</label>
+          <div class="question-en">"What about you personally?"</div>
+          <input type="text" name="personalReligion" placeholder="예: 없음, 불교..." />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>✈️ 한국인에게 꼭 해주고 싶은 여행 꿀팁!</label>
+        <div class="question-en">"If a Korean person visits your country, what is the one tip or advice you must give them?"</div>
+        <textarea name="travelTips" rows="3"
+          placeholder="꼭 가봐야 할 곳, 알아두면 좋은 것, 주의사항 등..."></textarea>
+      </div>
+
+      <div id="formError" class="form-error" style="display:none"></div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" id="cancelFormBtn">취소</button>
+        <button type="submit" class="btn-primary" id="submitBtn">
+          <span id="submitBtnText">도장 찍기! 📮</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ── DETAIL MODAL ── -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal modal-detail">
+    <button class="modal-close" id="closeDetailBtn">✕</button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
+
+<!-- ── 하단 탭바 ── -->
+<nav class="bottom-nav" aria-label="탭 메뉴">
+  <a class="bottom-nav__btn" href="index.html">
+    <span class="bottom-nav__icon">🍜</span>
+    <span class="bottom-nav__label">부산 맛집</span>
+  </a>
+  <a class="bottom-nav__btn active" href="culture-passport.html">
+    <span class="bottom-nav__icon">🌍</span>
+    <span class="bottom-nav__label">컬처 패스포트</span>
+  </a>
+</nav>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="culture-data.js"></script>
+<script src="culture-passport.js"></script>
+</body>
+</html>
